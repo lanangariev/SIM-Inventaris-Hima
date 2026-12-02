@@ -60,12 +60,15 @@ if (is_post()) {
 
     // validasi
     if (!$d['id_kategori'])                  $errors[] = 'Kategori wajib dipilih.';
-    if (!preg_match('/^\d{3}\.\d{2}\.\d{4}$/', $d['kode_inventaris']))
-                                             $errors[] = 'Kode inventaris harus berformat nomor.bulan.tahun, contoh 001.02.2024.';
+    // format baku 001.02.2024; kode sementara dari data HIMA (HP-001, TANPA-001, 046.02.2024-2) tetap diterima
+    if (!preg_match('/^[A-Za-z0-9][A-Za-z0-9.\-]{1,19}$/', $d['kode_inventaris']))
+                                             $errors[] = 'Kode inventaris hanya boleh berisi huruf, angka, titik, dan tanda hubung (contoh 001.02.2024).';
     if ($d['nama_barang'] === '')            $errors[] = 'Nama barang wajib diisi.';
     if ($d['satuan'] === '')                 $errors[] = 'Satuan wajib diisi.';
     if ($d['lokasi'] === '')                 $errors[] = 'Lokasi wajib diisi.';
-    if (!valid_date($d['tanggal_perolehan'])) $errors[] = 'Tanggal perolehan tidak valid.';
+    // boleh dikosongkan saat mengubah barang lama yang tanggal persisnya belum diketahui
+    if ($barang && $d['tanggal_perolehan'] === '') $d['tanggal_perolehan'] = null;
+    elseif (!valid_date($d['tanggal_perolehan'])) $errors[] = 'Tanggal perolehan tidak valid.';
     elseif ($d['tanggal_perolehan'] > date('Y-m-d')) $errors[] = 'Tanggal perolehan tidak boleh di masa depan.';
     if (!in_array($d['kondisi'], ['baik', 'rusak', 'hilang'], true)) $errors[] = 'Kondisi tidak valid.';
     if ($d['biaya_sewa'] < 0)                $errors[] = 'Biaya sewa tidak boleh negatif.';
@@ -141,13 +144,16 @@ require __DIR__ . '/../includes/header.php';
 
           <div class="col-md-4">
             <label class="form-label">Tanggal perolehan</label>
-            <input type="date" name="tanggal_perolehan" id="tgl" class="form-control" required max="<?= date('Y-m-d') ?>"
-                   value="<?= e($v('tanggal_perolehan', date('Y-m-d'))) ?>">
+            <input type="date" name="tanggal_perolehan" id="tgl" class="form-control" <?= $barang ? '' : 'required' ?> max="<?= date('Y-m-d') ?>"
+                   value="<?= e($barang ? $v('tanggal_perolehan') : $v('tanggal_perolehan', date('Y-m-d'))) ?>">
+            <?php if ($barang && !$barang['tanggal_perolehan']): ?>
+              <div class="form-text">Belum diketahui. Boleh dikosongkan.</div>
+            <?php endif; ?>
           </div>
           <div class="col-md-4">
             <label class="form-label">Kode inventaris</label>
             <input name="kode_inventaris" id="kode" class="form-control mono" required placeholder="001.02.2024"
-                   pattern="\d{3}\.\d{2}\.\d{4}" value="<?= e($v('kode_inventaris')) ?>">
+                   pattern="[A-Za-z0-9][A-Za-z0-9.\-]{1,19}" value="<?= e($v('kode_inventaris')) ?>">
             <div class="form-text">Format nomor.bulan.tahun<?= $barang ? '' : ', terisi otomatis' ?>.</div>
           </div>
           <div class="col-md-4">

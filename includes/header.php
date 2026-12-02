@@ -82,9 +82,13 @@ $jmlMenunggu = jumlah_pengajuan_menunggu($pdo);
   <!-- ============ AREA KONTEN ============ -->
   <div class="main">
     <header class="topbar">
-      <button class="btn btn-icon d-md-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Menu">
+      <button class="btn btn-icon btn-menu d-md-none" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Buka menu">
         <i class="bi bi-list"></i>
       </button>
+      <a href="<?= url('laporan/dashboard.php') ?>" class="topbar-brand d-md-none">
+        <img src="<?= url('assets/img/logo-hima-ilkom-fmipa.png') ?>" alt="">
+        <span><strong>Inventaris</strong><small>HIMA Ilkom</small></span>
+      </a>
       <div class="topbar-date d-none d-sm-block"><i class="bi bi-calendar-event me-1"></i><?= e($hariIni) ?></div>
 
       <div class="dropdown ms-auto">

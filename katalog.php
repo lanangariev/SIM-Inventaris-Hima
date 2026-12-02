@@ -14,6 +14,9 @@ if ($ada)      { $where[] = "b.jumlah_tersedia > 0"; }
 
 $stmt = $pdo->prepare(
     "SELECT b.id_barang, b.nama_barang, b.satuan, b.jumlah_total, b.jumlah_tersedia, b.biaya_sewa, b.keterangan,
+            (SELECT COALESCE(SUM(d.jumlah), 0) FROM detail_peminjaman d
+               JOIN peminjaman p ON p.id_peminjaman = d.id_peminjaman
+              WHERE p.tanggal_kembali IS NULL AND d.id_barang = b.id_barang) AS dipinjam,
             k.nama_kategori
      FROM barang b JOIN kategori k ON k.id_kategori = b.id_kategori
      WHERE " . implode(' AND ', $where) . "
@@ -68,15 +71,17 @@ require __DIR__ . '/includes/public_header.php';
   <?php foreach ($barang as $b):
       $tersedia = (int)$b['jumlah_tersedia'];
       $ikon = $ikonKategori[$b['nama_kategori']] ?? 'bi-box-seam'; ?>
-    <div class="col-sm-6 col-lg-4 col-xl-3">
+    <div class="col-6 col-lg-4 col-xl-3">
       <div class="card h-100 item-card <?= $tersedia ? '' : 'habis' ?>">
         <div class="card-body d-flex flex-column">
           <div class="d-flex justify-content-between align-items-start mb-3">
             <span class="stat-icon tone-blue"><i class="bi <?= $ikon ?>"></i></span>
             <?php if ($tersedia): ?>
               <span class="pill pill-success"><?= $tersedia ?> tersedia</span>
-            <?php else: ?>
+            <?php elseif ((int)$b['dipinjam'] > 0): ?>
               <span class="pill pill-secondary">Sedang dipinjam</span>
+            <?php else: ?>
+              <span class="pill pill-secondary">Belum tersedia</span>
             <?php endif; ?>
           </div>
           <div class="cell-sub mb-1"><?= e($b['nama_kategori']) ?></div>

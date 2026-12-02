@@ -1952,3 +1952,95 @@ textarea.form-control { min-height: 112px; }
   .laporan-table .pill { border: 0 !important; background: none !important; color: #222 !important; padding: 0 !important; font-size: inherit !important; }
   .laporan-table .pill::before { display: none !important; }
 }
+
+/* =====================================================================
+   RESPONSIF HP (ditambahkan) - tabel otomatis menjadi kartu, form ramah HP
+   Lihat assets/responsive.js. Tambahkan class "no-stack" pada <table>
+   bila tabel tertentu harus tetap berbentuk tabel.
+   ===================================================================== */
+.card-header { flex-wrap: wrap; }
+
+@media screen and (max-width: 767.98px) {
+  /* --- tabel menjadi kartu per baris --- */
+  .table-responsive:has(> .is-stacked) { overflow: visible; }
+  table.is-stacked, .is-stacked tbody, .is-stacked tfoot { display: block; width: 100%; }
+  .is-stacked thead { display: none; }
+  .is-stacked tbody tr, .is-stacked tfoot tr {
+    display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px;
+    padding: 14px 16px; border-bottom: 1px solid var(--line, #e7eaf0);
+  }
+  .is-stacked tbody tr:last-child { border-bottom: 0; }
+  .table.is-stacked > :not(caption) > * > * {
+    padding: 0; border: 0; box-shadow: none; background: transparent;
+  }
+  .is-stacked td {
+    display: flow-root; flex: 1 1 100%; min-width: 0; max-width: none !important;
+    text-align: right !important; font-size: .9rem; line-height: 1.45;
+  }
+  .is-stacked td[data-label]::before {
+    content: attr(data-label); float: left; max-width: 48%; margin-right: 12px;
+    text-align: left; font-size: .7rem; font-weight: 700; letter-spacing: .05em;
+    text-transform: uppercase; color: var(--muted, #6b7280); line-height: 1.9;
+  }
+  .is-stacked td:not([data-label]) { flex: 0 0 auto; width: auto; }
+  .is-stacked td:not([data-label]):not(:first-child) { margin-left: auto; }
+  .is-stacked td:empty { display: none; }
+  .is-stacked td.cell-title, .is-stacked td.cell-span { flex: 1 1 0; text-align: left !important; }
+  .is-stacked td.cell-span { flex-basis: 100%; }
+  .is-stacked td.cell-title::before { content: none; }
+  .is-stacked td.cell-title .cell-main { font-size: 1rem; }
+  .is-stacked td.cell-input { text-align: left !important; }
+  .is-stacked td.cell-input::before { float: none; display: block; max-width: none; margin: 0 0 4px; }
+  .is-stacked td.cell-input .form-control, .is-stacked td.cell-input .form-select { width: 100%; }
+  .is-stacked td.cell-input { flex: 1 1 130px; }
+  .is-stacked td.cell-input:first-child { flex-basis: 100%; }
+  .is-stacked tbody tr { position: relative; }
+  .is-stacked tbody td:not([data-label]):last-child:not(:first-child) { position: absolute; top: 8px; right: 12px; }
+  .is-stacked tbody td:not([data-label]):last-child:not(:first-child) .btn { min-height: 30px; min-width: 30px; padding: 2px 8px; }
+  .is-stacked tr.table-light { background: #f4f6fa; padding-top: 8px; padding-bottom: 8px; }
+  .is-stacked tfoot tr { justify-content: space-between; border-top: 1px solid var(--line, #e7eaf0); }
+  .is-stacked tfoot td { flex: 0 1 auto; }
+  .is-stacked .btn-sm { min-height: 36px; min-width: 36px; }
+
+  /* --- input 16px agar iPhone tidak zoom otomatis saat mengetik --- */
+  .form-control, .form-select, textarea, .toolbar .form-control, .toolbar .form-select { font-size: 16px; }
+  .toolbar .form-select, .toolbar .form-control { flex: 1 1 auto; min-width: 0; }
+  .toolbar .search { flex-basis: 100%; }
+  .is-stacked td.cell-title { order: -1; }
+  .is-stacked td:not([data-label]):first-child { order: -2; }
+
+  /* --- kartu statistik dua kolom: ikon di atas angka agar tidak sempit --- */
+  .col-6 .stat { flex-direction: column; align-items: flex-start; gap: 10px; padding: 14px; min-height: 0; }
+  .col-6 .stat-icon { width: 38px; height: 38px; font-size: 1.05rem; }
+  .col-6 .stat-value { font-size: 1.3rem; }
+  .stat { padding: 14px 16px; min-height: 0; }
+
+  /* --- halaman publik --- */
+  .pub-hero { padding: 22px 20px; border-radius: 16px; }
+  .pub-hero h1 { font-size: 1.35rem; }
+  .pub-hero .btn { width: 100%; }
+  .pub-steps { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .pub-steps > div { padding: 10px; font-size: .78rem; gap: 8px; }
+  .item-card .card-body { padding: 14px; }
+  .item-card .stat-icon { width: 34px; height: 34px; font-size: .95rem; }
+  .item-card .pill { font-size: .68rem; padding: 2px 8px; }
+  .item-card h3 { font-size: .95rem; }
+  .item-card .mb-3 { margin-bottom: .6rem !important; }
+  .item-card .card-body > .mt-auto { flex-direction: column; align-items: stretch !important; gap: 8px; }
+  .item-card .card-body > .mt-auto .btn { width: 100%; }
+  .kode-box { font-size: 1.3rem; padding: 8px 16px; }
+}
+
+/* --- topbar HP: tombol menu + logo (ditambahkan) --- */
+.topbar-brand { display: flex; align-items: center; gap: 10px; min-width: 0; text-decoration: none; color: inherit; }
+.topbar-brand img { width: 36px; height: 36px; object-fit: contain; border-radius: 10px; background: #fff; border: 1px solid var(--line, #e1e8f2); padding: 3px; flex-shrink: 0; }
+.topbar-brand span { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.topbar-brand strong { font-size: .98rem; font-weight: 800; color: #173b6c; }
+.topbar-brand small { font-size: .72rem; color: #6b7a90; white-space: nowrap; }
+@media (max-width: 767.98px) {
+  .topbar { height: 64px; gap: 10px; }
+  .btn-menu { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; border-radius: 12px; }
+  .btn-menu .bi { font-size: 1.55rem; line-height: 1; }
+  .topbar .user-btn { padding: 4px; gap: 6px; }
+  .topbar .avatar { width: 38px; height: 38px; font-size: .95rem; }
+}

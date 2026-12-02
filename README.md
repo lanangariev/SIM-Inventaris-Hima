@@ -271,6 +271,17 @@ Tampilan juga memiliki transisi hover/focus, animasi ringan, serta penyesuaian u
 
 Setelah mengubah CSS, tekan **Ctrl+F5** di browser supaya cache lama terhapus.
 
+### 5.5a Tampilan HP (responsif)
+
+- Di layar < 768 px, tabel yang tidak muat **otomatis berubah menjadi kartu per baris**
+  (label kolom di kiri, nilai di kanan). Ini diatur `assets/responsive.js` dan bagian
+  *RESPONSIF HP* di akhir `assets/style.css`, jadi halaman baru **tidak perlu kode tambahan**,
+  asalkan tabelnya memakai `<table class="table">` dengan `<thead>`.
+- Tabel yang berisi isian (select/input), misalnya checklist pemeriksaan dan daftar barang
+  di form peminjaman, selalu ditumpuk di HP supaya mudah diisi.
+- Kalau ada tabel yang harus tetap berbentuk tabel, tambahkan class `no-stack`.
+- Cara mengecek: Chrome → **F12** → **Ctrl+Shift+M** → pilih iPhone SE → refresh.
+
 ### 5.6 Mengubah struktur database
 
 Kalau menambah atau mengubah kolom, misalnya:
