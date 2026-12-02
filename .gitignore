@@ -1,0 +1,9 @@
+# Konfigurasi database dan rahasia
+config/db.php
+.env
+.env.*
+
+# File sementara
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,65 @@
+CATATAN VERIFIKASI DATABASE INVENTARIS HIMA 2026
+Sumber: Daftar Iventaris Hima 2026.pdf, halaman 1 (dua tabel).
+Total: 104 jenis, terdiri dari 60 inventaris dan 44 persediaan.
+Kolom kondisi tidak tersedia untuk 44 persediaan; kondisi baik dalam DB hanya default teknis.
+Status tanpa keterangan pada Microphone, Bendera Hima, dan Tupperware Tempat harus dicek ulang.
+Nomor pada kode inventaris memuat bulan dan tahun pembelian, bukan tanggal lengkap; tanggal_perolehan=NULL.
+Kategori dan umur_pakai_tahun dibuat untuk struktur sistem; bukan klasifikasi resmi HIMA.
+Lokasi dan tarif sewa tidak ada dalam PDF; lokasi="Belum dicatat", tarif=0 hanya placeholder.
+Benda pada tabel kanan bukan untuk peminjaman, walau dicatat di tabel barang demi visibilitas admin.
+Satuan seperti "2 lusin" tetap disimpan sebagai jumlah_total=2, satuan="lusin" (bukan 24 Buah).
+
+DATA BUTUH VERIFIKASI:
+- Microphone: status kosong (database baik sementara, tidak tersedia)
+- Bendera Hima: status kosong (database baik sementara, tidak tersedia)
+- Tupperware Tempat: status kosong (database baik sementara, tidak tersedia)
+- Shuttlekok: jumlah kosong (database 0 sementara)
+- Isi Cutter: tertulis belum ketemu (tidak disewakan)
+- Baskom: kode sumber 046.02.2024 -> kode sementara 046.02.2024-2; tertulis belum ketemu (tidak disewakan)
+- Mangkok: kode sumber 046.02.2024 -> kode sementara 046.02.2024-3; tertulis belum ketemu (tidak disewakan)
+- Mic Wireless: kode sumber - -> kode sementara TANPA-001
+- Lap Pel: kode sumber 048.06.2024 -> kode sementara 048.06.2024-2
+- Tissue: kode sumber (tanpa kode) -> kode sementara HP-001
+- Rafia: kode sumber (tanpa kode) -> kode sementara HP-002
+- Solasi: kode sumber (tanpa kode) -> kode sementara HP-003
+- Spidol: kode sumber (tanpa kode) -> kode sementara HP-004
+- Bolpoin: kode sumber (tanpa kode) -> kode sementara HP-005
+- Tipe-X: kode sumber (tanpa kode) -> kode sementara HP-006
+- Tinta Stempel: kode sumber (tanpa kode) -> kode sementara HP-007
+- Tinta Spidol: kode sumber (tanpa kode) -> kode sementara HP-008
+- Cat Tembok: kode sumber (tanpa kode) -> kode sementara HP-009
+- Sedotan: kode sumber (tanpa kode) -> kode sementara HP-010
+- Amplop Surat: kode sumber (tanpa kode) -> kode sementara HP-011
+- Isi Stapler: kode sumber (tanpa kode) -> kode sementara HP-012
+- Benang Abu-Abu: kode sumber (tanpa kode) -> kode sementara HP-013
+- Amplop Sertifikat: kode sumber (tanpa kode) -> kode sementara HP-014
+- Jarum Pentul: kode sumber (tanpa kode) -> kode sementara HP-015
+- Gunting Kuku: kode sumber (tanpa kode) -> kode sementara HP-016
+- Glue Stik: kode sumber (tanpa kode) -> kode sementara HP-017
+- Lem Cair: kode sumber (tanpa kode) -> kode sementara HP-018
+- Label: kode sumber (tanpa kode) -> kode sementara HP-019
+- Mama Lemon: kode sumber (tanpa kode) -> kode sementara HP-020
+- Baterai Toa: kode sumber (tanpa kode) -> kode sementara HP-021
+- Baterai A2: kode sumber (tanpa kode) -> kode sementara HP-022
+- Amplop Coklat: kode sumber (tanpa kode) -> kode sementara HP-023
+- Origami: kode sumber (tanpa kode) -> kode sementara HP-024
+- Lilin: kode sumber (tanpa kode) -> kode sementara HP-025
+- salonpas spray: kode sumber (tanpa kode) -> kode sementara HP-026
+- Hot In Cream: kode sumber (tanpa kode) -> kode sementara HP-027
+- Promag: kode sumber (tanpa kode) -> kode sementara HP-028
+- Antimo: kode sumber (tanpa kode) -> kode sementara HP-029
+- Flutamol: kode sumber (tanpa kode) -> kode sementara HP-030
+- Paracetamol: kode sumber (tanpa kode) -> kode sementara HP-031
+- Neozep: kode sumber (tanpa kode) -> kode sementara HP-032
+- oksigen: kode sumber (tanpa kode) -> kode sementara HP-033
+- Diapet: kode sumber (tanpa kode) -> kode sementara HP-034
+- Antasida Doen: kode sumber (tanpa kode) -> kode sementara HP-035
+- Kassa Lipat: kode sumber (tanpa kode) -> kode sementara HP-036
+- Paku payung: kode sumber (tanpa kode) -> kode sementara HP-037
+- Kertas Minyak: kode sumber (tanpa kode) -> kode sementara HP-038
+- Push pin: kode sumber (tanpa kode) -> kode sementara HP-039
+- Lem tembak: kode sumber (tanpa kode) -> kode sementara HP-040
+- Binder klip: kode sumber (tanpa kode) -> kode sementara HP-041
+- paku: kode sumber (tanpa kode) -> kode sementara HP-042
+- penggaris: kode sumber (tanpa kode) -> kode sementara HP-043
+- Plastik: kode sumber (tanpa kode) -> kode sementara HP-044
