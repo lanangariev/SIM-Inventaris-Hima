@@ -12,19 +12,19 @@ $ringkas = $pdo->query(
      FROM barang"
 )->fetch();
 
-$pinjamAktif  = $pdo->query("SELECT * FROM v_peminjaman_aktif ORDER BY hari_terlambat DESC, tanggal_jatuh_tempo")->fetchAll();
+$pinjamAktif  = $pdo->query("SELECT * FROM " . view_sql('v_peminjaman_aktif') . " ORDER BY hari_terlambat DESC, tanggal_jatuh_tempo")->fetchAll();
 $jmlTerlambat = count(array_filter($pinjamAktif, fn($p) => $p['status_terkini'] === 'terlambat'));
 
 // barang yang perlu perhatian karena umur (barang hilang tidak dihitung)
 $umur = $pdo->query(
-    "SELECT * FROM v_barang_umur
+    "SELECT * FROM " . view_sql('v_barang_umur') . "
      WHERE status_umur <> 'Layak' AND kondisi <> 'hilang'
      ORDER BY (umur_tahun / umur_pakai_tahun) DESC, umur_tahun DESC"
 )->fetchAll();
 $jmlLewat = count(array_filter($umur, fn($b) => $b['status_umur'] === 'Lewat umur pakai'));
 
-$rekap = $pdo->query("SELECT * FROM v_rekap_kategori ORDER BY nama_kategori")->fetchAll();
-$pendapatan = $pdo->query("SELECT * FROM v_pendapatan_bulanan ORDER BY bulan DESC LIMIT 6")->fetchAll();
+$rekap = $pdo->query("SELECT * FROM " . view_sql('v_rekap_kategori') . " ORDER BY nama_kategori")->fetchAll();
+$pendapatan = $pdo->query("SELECT * FROM " . view_sql('v_pendapatan_bulanan') . " ORDER BY bulan DESC LIMIT 6")->fetchAll();
 
 $title    = 'Dasbor Inventaris';
 $subtitle = 'Ringkasan kondisi inventaris HIMA Ilmu Komputer per hari ini.';

@@ -194,3 +194,49 @@ function badge($val) {
     ][$val] ?? ucfirst($val);
     return '<span class="pill pill-' . $warna . '">' . e($label) . '</span>';
 }
+
+// ---------- pengganti VIEW SQL ----------
+// Hosting gratis (InfinityFree) tidak mengizinkan CREATE VIEW, jadi isi view
+// ditulis di sini dan dipakai sebagai subquery: FROM ' . view_sql('v_barang_umur') . '
+// Isinya sama persis dengan definisi view di inventaris_hima.sql.
+function view_sql(string $nama): string {
+    static $views = [
+        'v_barang_umur' => 'SELECT b.id_barang, b.kode_inventaris, b.nama_barang, k.nama_kategori,
+                   b.tanggal_perolehan, b.kondisi,
+                   TIMESTAMPDIFF(YEAR, b.tanggal_perolehan, CURDATE()) AS umur_tahun,
+                   k.umur_pakai_tahun,
+                   CASE
+                     WHEN TIMESTAMPDIFF(YEAR, b.tanggal_perolehan, CURDATE()) >= k.umur_pakai_tahun THEN \'Lewat umur pakai\'
+                     WHEN TIMESTAMPDIFF(YEAR, b.tanggal_perolehan, CURDATE()) >= k.umur_pakai_tahun - 1 THEN \'Mendekati umur pakai\'
+                     ELSE \'Layak\'
+                   END AS status_umur
+            FROM barang b
+            JOIN kategori k ON k.id_kategori = b.id_kategori
+            WHERE b.tanggal_perolehan IS NOT NULL
+              AND k.nama_kategori <> \'Persediaan Tanpa Kode\'',
+        'v_peminjaman_aktif' => 'SELECT p.id_peminjaman, pj.nama AS peminjam, pj.instansi, pj.no_hp,
+                   p.tanggal_pinjam, p.tanggal_jatuh_tempo, p.total_biaya,
+                   CASE WHEN p.tanggal_jatuh_tempo < CURDATE() THEN \'terlambat\' ELSE \'dipinjam\' END AS status_terkini,
+                   GREATEST(DATEDIFF(CURDATE(), p.tanggal_jatuh_tempo), 0) AS hari_terlambat
+            FROM peminjaman p
+            JOIN peminjam pj ON pj.id_peminjam = p.id_peminjam
+            WHERE p.tanggal_kembali IS NULL',
+        'v_rekap_kategori' => 'SELECT k.nama_kategori,
+                   COUNT(b.id_barang)                                         AS jenis_barang,
+                   COALESCE(SUM(b.jumlah_total), 0)                           AS total_unit,
+                   COALESCE(SUM(b.jumlah_tersedia), 0)                        AS unit_tersedia,
+                   COALESCE(SUM(CASE WHEN b.kondisi = \'baik\'   THEN 1 ELSE 0 END), 0) AS jenis_baik,
+                   COALESCE(SUM(CASE WHEN b.kondisi = \'rusak\'  THEN 1 ELSE 0 END), 0) AS jenis_rusak,
+                   COALESCE(SUM(CASE WHEN b.kondisi = \'hilang\' THEN 1 ELSE 0 END), 0) AS jenis_hilang
+            FROM kategori k
+            LEFT JOIN barang b ON b.id_kategori = k.id_kategori
+            GROUP BY k.id_kategori, k.nama_kategori',
+        'v_pendapatan_bulanan' => 'SELECT DATE_FORMAT(tanggal_pinjam, \'%Y-%m\') AS bulan,
+                   COUNT(*)          AS jumlah_peminjaman,
+                   SUM(total_biaya)  AS total_pendapatan
+            FROM peminjaman
+            GROUP BY DATE_FORMAT(tanggal_pinjam, \'%Y-%m\')',
+    ];
+    if (!isset($views[$nama])) throw new InvalidArgumentException("View $nama tidak dikenal");
+    return '(' . $views[$nama] . ') AS ' . $nama;
+}

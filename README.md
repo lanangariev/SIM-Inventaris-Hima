@@ -354,6 +354,7 @@ Hanya **PSDO** yang boleh mengubah data. Halaman yang mengubah data wajib memaka
 | `Unknown database 'inventaris_hima'`     | Database belum dibuat atau diimpor (langkah 1.3)                         |
 | `Access denied for user 'root'`          | Password MySQL di `config/db.php` tidak sesuai                           |
 | `Table ... doesn't exist`                | Impor ulang `inventaris_hima.sql`                                        |
+| `CREATE VIEW command denied` (hosting) | Normal di InfinityFree. Abaikan: aplikasi tidak memakai view lagi (lihat `view_sql()` di `includes/auth.php`). Versi terbaru `inventaris_hima.sql` sudah tidak membuat view |
 | `Failed opening required ... db.php`     | `config/db.php` belum dibuat (langkah 1.4)                               |
 | Tampilan berantakan / CSS lama           | Tekan **Ctrl+F5**                                                         |
 | Halaman putih kosong                     | Lihat log error di `C:\xampp\apache\logs\error.log` (baris paling bawah) |
